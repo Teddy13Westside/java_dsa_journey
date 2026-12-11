@@ -4,32 +4,25 @@ public class LC35
 {
     public int getTargetPosition(int nums[], int target)
     {
-        int index = -1;
+        int low = 0;
+        int high = nums.length - 1;
+        while(low <= high)
+        {
+            int mid = low + (high - low) / 2;
 
-        if(target <= nums[0])
-        {
-            index = 0;
-        }
-        else if(target >= nums[nums.length-1])
-        {
-            index = nums.length;
-        }
-        else
-        {
-            for(int i=0; i<nums.length; i++)
+            if(nums[mid] == target)
             {
-                if(nums[i] == target)
-                {
-                    index = i;
-                    break;
-                }
-                else if(target < nums[i])
-                {
-                    index = i;
-                    break;
-                }
+                return mid;
+            }
+            else if(nums[mid] < target)
+            {
+                low = mid + 1;
+            }
+            else
+            {
+                high = mid - 1;
             }
         }
-        return index;
+        return high + 1;
     }
 }
